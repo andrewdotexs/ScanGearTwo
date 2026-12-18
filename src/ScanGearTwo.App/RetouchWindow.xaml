@@ -1,0 +1,64 @@
+<Window x:Class="ScanGearTwo.App.RetouchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ritocco di polvere e graffi" Width="1100" Height="820" MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource TextBrush}">
+    <DockPanel>
+        <!-- Tools. -->
+        <Border DockPanel.Dock="Top" Margin="16,12,16,0" CornerRadius="8" Padding="14,10"
+                Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <ComboBox x:Name="KindChoice" Width="190" Margin="0,0,8,0" VerticalAlignment="Center" SelectedIndex="0"
+                              ToolTip="Come appaiono i difetti: chiari sui negativi, scuri su diapositive e stampe.">
+                        <ComboBoxItem Content="Difetti chiari (negativi)" />
+                        <ComboBoxItem Content="Difetti scuri (diapositive)" />
+                        <ComboBoxItem Content="Chiari e scuri" />
+                    </ComboBox>
+                    <Button x:Name="FindButton" Content="Trova difetti" Margin="0,0,8,0" Click="FindClick" IsEnabled="False"
+                            ToolTip="Il nostro rilevatore segna in rosso polvere, peli e graffi. Con la gomma togli i segni sbagliati, poi Ripara segnati." />
+                    <Button x:Name="RepairButton" Content="Ripara segnati" Margin="0,0,16,0" Click="RepairClick" IsEnabled="False" />
+                    <Button x:Name="UndoButton" Content="Annulla tratto" Margin="0,0,8,0" Click="UndoClick" IsEnabled="False"
+                            ToolTip="Toglie l'ultimo ritocco (Ctrl+Z)." />
+                    <Button x:Name="SaveButton" Content="Salva…" Style="{StaticResource AccentButton}" Click="SaveClick" IsEnabled="False" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton x:Name="BrushChip" Style="{StaticResource Chip}" GroupName="tool" Content="Pennello" IsChecked="True"
+                                 Margin="0,0,6,0" ToolTip="Ripara dove passi." />
+                    <RadioButton x:Name="EraserChip" Style="{StaticResource Chip}" GroupName="tool" Content="Gomma" Margin="0,0,12,0"
+                                 ToolTip="Toglie i segni rossi dove passi: quello non verrà riparato." />
+                    <Slider x:Name="BrushSize" Width="160" Minimum="2" Maximum="60" Value="8" SmallChange="1" LargeChange="4"
+                            IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" ValueChanged="BrushSizeChanged" />
+                    <TextBlock x:Name="BrushText" Width="60" Margin="8,0,0,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <TextBlock x:Name="ZoomText" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="20,6,20,12" TextWrapping="Wrap"
+                   Foreground="{DynamicResource SecondaryTextBrush}"
+                   Text="Passa il pennello sui difetti: al rilascio si riempiono con quello che c'è intorno. Rotella: zoom; tasto destro o centrale trascinato: sposta." />
+
+        <!-- The image, zoomed with the wheel and moved with the right or middle button. -->
+        <Border Margin="16,12,16,0" CornerRadius="8" Background="{DynamicResource CanvasBackground}" ClipToBounds="True">
+            <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          PreviewMouseWheel="ScrollerWheel">
+                <Grid x:Name="Picture" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.LayoutTransform>
+                        <ScaleTransform x:Name="Zoom" ScaleX="1" ScaleY="1" />
+                    </Grid.LayoutTransform>
+                    <Image x:Name="PictureImage" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                    <Image x:Name="MarksImage" RenderOptions.BitmapScalingMode="NearestNeighbor" IsHitTestVisible="False" />
+                    <Canvas x:Name="Paint" Background="Transparent" Cursor="None"
+                            MouseDown="PaintDown" MouseMove="PaintMove" MouseUp="PaintUp" MouseLeave="PaintLeave">
+                        <Polyline x:Name="Stroke" Stroke="#80FF3040" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" IsHitTestVisible="False" />
+                        <Ellipse x:Name="BrushRing" Stroke="{DynamicResource AccentBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Canvas>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</Window>

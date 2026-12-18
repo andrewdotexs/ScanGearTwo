@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScanGearTwo.Usb\ScanGearTwo.Usb.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Installer and uninstaller of ScanGearTwo. Built by build.ps1: first without a payload (the uninstaller), then
+       with the app's files zipped in as an embedded resource (-p:Payload=...). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ScanGearTwo.Setup</AssemblyName>
+    <RootNamespace>ScanGearTwo.Setup</RootNamespace>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <ApplicationIcon>..\ScanGearTwo.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Security" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Payload)' != ''">
+    <EmbeddedResource Include="$(Payload)" LogicalName="payload.zip" />
+  </ItemGroup>
+</Project>

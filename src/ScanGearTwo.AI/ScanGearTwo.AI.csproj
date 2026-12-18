@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.14.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.14.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScanGearTwo.Device\ScanGearTwo.Device.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Models\*.onnx" CopyToOutputDirectory="PreserveNewest" Link="Models\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- DDColor is too large for the repository: tools\ai\scarica-modelli.ps1 downloads it from the release. -->
+  <Target Name="CheckLargeModels" BeforeTargets="Build" Condition="!Exists('Models\ddcolor-tiny.onnx')">
+    <Warning Text="Manca Models\ddcolor-tiny.onnx: la colorazione non funzionerà. Scaricalo con tools\ai\scarica-modelli.ps1." />
+  </Target>
+</Project>

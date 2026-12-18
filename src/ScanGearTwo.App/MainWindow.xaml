@@ -1,0 +1,586 @@
+<Window x:Class="ScanGearTwo.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScanGearTwo" Width="1200" Height="860" MinWidth="920" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource TextBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- The bar on the left: what is scanned, then the AI. Icons only; the name is in the tooltip. -->
+        <Border Grid.Column="0" Margin="16,16,0,16" CornerRadius="8" Padding="6,6,6,0"
+                Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+            <DockPanel>
+                <!-- At the bottom: the general settings, lit while their window is open. -->
+                <ToggleButton x:Name="SettingsToggle" AutomationProperties.Name="Impostazioni" DockPanel.Dock="Bottom" Style="{StaticResource RailButton}" Checked="SettingsChecked"
+                              ToolTip="Impostazioni: cartelle, file temporanei, apertura, lampada, suono, colori dei file, tema">
+                    <Viewbox>
+                        <Canvas Width="24" Height="24">
+                            <Path Style="{StaticResource IconLine}" StrokeThickness="3" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat"
+                                  Data="M18.5,12 L21.3,12 M16.6,16.6 L18.58,18.58 M12,18.5 L12,21.3 M7.4,16.6 L5.42,18.58 M5.5,12 L2.7,12 M7.4,7.4 L5.42,5.42 M12,5.5 L12,2.7 M16.6,7.4 L18.58,5.42" />
+                            <Path Style="{StaticResource IconLine}" StrokeThickness="1.6" Data="M5,12 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" />
+                            <Path Style="{StaticResource IconLine}" Data="M9.4,12 a2.6,2.6 0 1 0 5.2,0 a2.6,2.6 0 1 0 -5.2,0" />
+                        </Canvas>
+                    </Viewbox>
+                </ToggleButton>
+            <StackPanel>
+                <StackPanel x:Name="ModeChoices">
+                    <RadioButton Style="{StaticResource RailButton}" GroupName="mode" Tag="piano" Checked="ModeChanged" AutomationProperties.Name="Piano"
+                                 ToolTip="Piano: fotografie, documenti e stampe appoggiati sul vetro">
+                        <Viewbox>
+                            <Canvas Width="24" Height="24">
+                                <!-- The scanner with its lid open, the white mat inside it, the glass and the button. -->
+                                <Path Style="{StaticResource IconLine}" Data="M3,11.5 L6.5,3.5 H20.5 L21,11.5" />
+                                <Path Style="{StaticResource IconLine}" Data="M8.5,6.2 H18.4" />
+                                <Path Style="{StaticResource IconLine}" Data="M2.5,13.5 H21.5 V19 A1.5,1.5 0 0 1 20,20.5 H4 A1.5,1.5 0 0 1 2.5,19 Z" />
+                                <Path Style="{StaticResource IconLine}" Data="M5,16.5 H15.5" />
+                                <Path Style="{StaticResource IconFill}" Data="M17.9,17.3 a0.9,0.9 0 1 0 1.8,0 a0.9,0.9 0 1 0 -1.8,0" />
+                            </Canvas>
+                        </Viewbox>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource RailButton}" GroupName="mode" Tag="negativo" Checked="ModeChanged" AutomationProperties.Name="Negativo"
+                                 ToolTip="Negativo: strisce di negativi, a colori o in bianco e nero, nella guida per pellicola">
+                        <Viewbox>
+                            <Canvas Width="24" Height="24">
+                                <!-- A strip with its sprocket holes and two dark frames. -->
+                                <Path Style="{StaticResource IconLine}" Data="M1.5,5.5 H22.5 V18.5 H1.5 Z" />
+                                <Path Style="{StaticResource IconFill}"
+                                      Data="M3,7 h1.6 v1.4 h-1.6 Z M7.1,7 h1.6 v1.4 h-1.6 Z M11.2,7 h1.6 v1.4 h-1.6 Z M15.3,7 h1.6 v1.4 h-1.6 Z M19.4,7 h1.6 v1.4 h-1.6 Z
+                                            M3,15.6 h1.6 v1.4 h-1.6 Z M7.1,15.6 h1.6 v1.4 h-1.6 Z M11.2,15.6 h1.6 v1.4 h-1.6 Z M15.3,15.6 h1.6 v1.4 h-1.6 Z M19.4,15.6 h1.6 v1.4 h-1.6 Z" />
+                                <Path Style="{StaticResource IconFill}" Opacity="0.35" Data="M3.5,10 H11 V14 H3.5 Z M13,10 H20.5 V14 H13 Z" />
+                                <Path Style="{StaticResource IconLine}" Data="M3.5,10 H11 V14 H3.5 Z M13,10 H20.5 V14 H13 Z" />
+                                <Path Style="{StaticResource IconLine}" StrokeThickness="1" Data="M4.4,13.3 L6.6,11.2 L8.2,12.6 L9.2,11.8 L10.2,13.3" />
+                            </Canvas>
+                        </Viewbox>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource RailButton}" GroupName="mode" Tag="diapositiva" Checked="ModeChanged" AutomationProperties.Name="Diapositiva"
+                                 ToolTip="Diapositiva: diapositive intelaiate, o strisce di positivi, nella guida per pellicola">
+                        <Viewbox>
+                            <Canvas Width="24" Height="24">
+                                <!-- A slide in its mount: the window with a landscape, the label below. -->
+                                <Path Style="{StaticResource IconLine}"
+                                      Data="M4,3 H20 A1.5,1.5 0 0 1 21.5,4.5 V19.5 A1.5,1.5 0 0 1 20,21 H4 A1.5,1.5 0 0 1 2.5,19.5 V4.5 A1.5,1.5 0 0 1 4,3 Z" />
+                                <Path Style="{StaticResource IconLine}" Data="M6.5,7 H17.5 V15.5 H6.5 Z" />
+                                <Path Style="{StaticResource IconFill}" Data="M13.7,9.5 a1.1,1.1 0 1 0 2.2,0 a1.1,1.1 0 1 0 -2.2,0" />
+                                <Path Style="{StaticResource IconLine}" StrokeThickness="1.1" Data="M7.2,15 L10.4,11 L12.8,13.6 L14.3,12.2 L16.8,15" />
+                                <Path Style="{StaticResource IconLine}" Data="M8.5,18.3 H15.5" />
+                            </Canvas>
+                        </Viewbox>
+                    </RadioButton>
+                </StackPanel>
+                <Rectangle Height="1" Fill="{DynamicResource BorderBrush}" Margin="6,4,6,10" />
+                <ToggleButton x:Name="AiToggle" AutomationProperties.Name="Migliora con l'AI" Style="{StaticResource RailButton}" Checked="AiToggled" Unchecked="AiToggled"
+                              ToolTip="Migliora con l'AI: ingrandimento, rumore e grana, polvere e graffi sulle scansioni">
+                    <Viewbox>
+                        <Canvas Width="24" Height="24">
+                            <Path Style="{StaticResource IconFill}"
+                                  Data="M10,3.5 C10.5,8 12,9.5 16.5,10 C12,10.5 10.5,12 10,16.5 C9.5,12 8,10.5 3.5,10 C8,9.5 9.5,8 10,3.5 Z" />
+                            <Path Style="{StaticResource IconFill}"
+                                  Data="M18,13 C18.3,15.6 18.9,16.2 21.5,16.5 C18.9,16.8 18.3,17.4 18,20 C17.7,17.4 17.1,16.8 14.5,16.5 C17.1,16.2 17.7,15.6 18,13 Z" />
+                            <Path Style="{StaticResource IconFill}"
+                                  Data="M18.5,3 C18.7,4.5 19,4.8 20.5,5 C19,5.2 18.7,5.5 18.5,7 C18.3,5.5 18,5.2 16.5,5 C18,4.8 18.3,4.5 18.5,3 Z" />
+                        </Canvas>
+                    </Viewbox>
+                </ToggleButton>
+            </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Settings and actions: what the mode needs before the preview, then what the scan needs. -->
+        <Border Grid.Column="1" Margin="8,16,8,16" CornerRadius="8" Padding="20,18"
+                Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock x:Name="StatusText" TextWrapping="Wrap" Text="Pronto" Margin="0,14,0,0" />
+                    <ProgressBar x:Name="Progress" Margin="0,8,0,0" Visibility="Hidden" />
+                    <Button x:Name="CancelButton" Content="Annulla" Margin="0,10,0,0" HorizontalAlignment="Stretch"
+                            Visibility="Collapsed" Click="CancelClick" />
+                </StackPanel>
+
+                <!-- Scrolls only when the window is too low for it all. -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-12,0" Padding="0,0,12,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ModeTitle" Text="Piano" FontSize="20" FontWeight="SemiBold" />
+                        <ContentControl x:Name="ModeHelp" Style="{StaticResource Help}" Margin="9,3,0,0" />
+                    </StackPanel>
+                    <TextBlock x:Name="Subtitle" Text="ScanGearTwo · CanoScan 4200F" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,2,0,0" />
+
+                    <!-- Before the preview: the black and white negative changes how it is inverted. -->
+                    <CheckBox x:Name="MonochromeCheck" Content="Negativo in bianco e nero" Margin="0,18,0,0"
+                              Checked="MonochromeChanged" Unchecked="MonochromeChanged">
+                        <CheckBox.ToolTip>
+                            <TextBlock Style="{StaticResource HelpText}"
+                                       Text="Senza maschera arancione: si inverte in grigio. Dopo l'anteprima si segna da solo se la striscia sembra in bianco e nero." />
+                        </CheckBox.ToolTip>
+                    </CheckBox>
+                    <CheckBox x:Name="FindPhotosCheck" Content="Più foto sul vetro: un file per foto" Margin="0,18,0,0"
+                              Checked="FindPhotosChanged" Unchecked="FindPhotosChanged">
+                        <CheckBox.ToolTip>
+                            <TextBlock Style="{StaticResource HelpText}"
+                                       Text="Dopo l'anteprima trova le foto (o biglietti, ricevute…) appoggiate sul vetro, distanti almeno mezzo centimetro: ognuna si salva nel suo file. Un clic su una foto la toglie o la rimette." />
+                        </CheckBox.ToolTip>
+                    </CheckBox>
+                    <Button x:Name="PreviewButton" Margin="0,16,0,0" HorizontalAlignment="Stretch" Padding="14,5" Click="PreviewClick" ToolTip="Anteprima (Ctrl+P)">
+                        <StackPanel>
+                            <TextBlock Text="Anteprima" HorizontalAlignment="Center" />
+                            <TextBlock x:Name="PreviewTime" FontSize="11" Opacity="0.7" HorizontalAlignment="Center"
+                                       ToolTip="Tempo stimato (min:sec); si corregge da solo con le anteprime fatte." />
+                        </StackPanel>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,26,0,8">
+                        <TextBlock Text="IMPOSTAZIONI SCANSIONE" Style="{StaticResource SectionTitle}" Margin="0" />
+                        <ContentControl x:Name="AreaHelp" Style="{StaticResource Help}" />
+                    </StackPanel>
+                    <TextBlock x:Name="AreaText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="SizeText" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" />
+
+                    <TabControl x:Name="ScanTabs" Margin="0,14,0,0">
+                        <TabItem Header="Risoluzione">
+                            <StackPanel>
+                            <WrapPanel x:Name="DpiChoices">
+                                <RadioButton x:Name="Dpi200" Style="{StaticResource Chip}" GroupName="dpi" Content="200 dpi" Tag="200" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="dpi" Content="400 dpi" Tag="400" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="dpi" Content="800 dpi" Tag="800" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="dpi" Content="1600 dpi" Tag="1600" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="dpi" Content="3200 dpi" Tag="3200" Checked="ChoiceChanged" />
+                                <RadioButton x:Name="DpiOther" Style="{StaticResource Chip}" GroupName="dpi" Content="Altra" Tag="altra" Checked="ChoiceChanged" />
+                            </WrapPanel>
+                            <StackPanel x:Name="FreeDpiRow" Orientation="Horizontal" Margin="0,6,0,0" Visibility="Collapsed">
+                                <TextBox x:Name="FreeDpiBox" Width="72" Height="30" TextAlignment="Right" LostKeyboardFocus="FreeDpiCommit" KeyDown="FreeDpiKey" />
+                                <TextBlock x:Name="FreeDpiText" Margin="8,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" Width="190" FontSize="12"
+                                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                            </StackPanel>
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem x:Name="ExposureTab" Header="Esposizione">
+                            <WrapPanel x:Name="ExposureChoices">
+                                <RadioButton Style="{StaticResource Chip}" GroupName="exposure" Content="Posa singola" Tag="singola" Checked="ExposureChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="exposure" Content="Multi-esposizione" Tag="multi" Checked="ExposureChanged">
+                                    <RadioButton.ToolTip>
+                                        <TextBlock Style="{StaticResource HelpText}"
+                                                   Text="Una seconda lettura con posa più lunga, unita alla prima: meno rumore nelle parti dense della pellicola, scansione più lenta. L'anteprima resta a posa singola." />
+                                    </RadioButton.ToolTip>
+                                </RadioButton>
+                            </WrapPanel>
+                        </TabItem>
+                        <TabItem x:Name="CorrectionsTab" Header="Correzioni">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="Nitidezza" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="Rende più netti i contorni (maschera di contrasto sulla luminosità): la grana e il rumore sotto una soglia restano come sono. Nell'anteprima non si vede." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="SharpenChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="sharpen" Content="No" Tag="0" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="sharpen" Content="Poca" Tag="1" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="sharpen" Content="Media" Tag="2" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="sharpen" Content="Molta" Tag="3" Checked="CorrectionChanged" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Controluce" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="Schiarisce le parti scure (un viso contro il cielo) lasciando come sono quelle chiare. Si vede nell'anteprima." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="BacklightChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="backlight" Content="No" Tag="0" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="backlight" Content="Poca" Tag="1" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="backlight" Content="Media" Tag="2" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="backlight" Content="Molta" Tag="3" Checked="CorrectionChanged" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Colori sbiaditi" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="Per stampe e diapositive vecchie: ogni colore viene steso fra il suo tono più scuro e il più chiaro, e la dominante sparisce. Si misura sull'anteprima: sull'area scelta, o su ogni foto o fotogramma." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="FadeChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="fade" Content="No" Tag="0" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="fade" Content="Poca" Tag="1" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="fade" Content="Media" Tag="2" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="fade" Content="Molta" Tag="3" Checked="CorrectionChanged" />
+                                </WrapPanel>
+                                <StackPanel x:Name="DescreenSection">
+                                    <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Retino di stampa" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="Per riviste, giornali e libri stampati: toglie i puntini del retino (e l'effetto moiré) sfumandoli. Fino a 800 dpi; da usare insieme a un po' di nitidezza." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                    <WrapPanel x:Name="DescreenChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="descreen" Content="No" Tag="0" Checked="CorrectionChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="descreen" Content="Sì" Tag="1" Checked="CorrectionChanged" />
+                                </WrapPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem Header="Formato">
+                            <WrapPanel x:Name="FormatChoices">
+                                <RadioButton Style="{StaticResource Chip}" GroupName="format" Content="TIFF 16 bit" Tag="tiff" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="format" Content="PNG" Tag="png" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="format" Content="JPEG" Tag="jpeg" Checked="ChoiceChanged" />
+                                <RadioButton Style="{StaticResource Chip}" GroupName="format" Content="PDF" Tag="pdf" Checked="ChoiceChanged" />
+                            </WrapPanel>
+                        </TabItem>
+                        <!-- Only while the AI button of the bar is on. -->
+                        <TabItem x:Name="AiTab" Header="Migliora con l'AI" Visibility="Collapsed">
+                            <StackPanel x:Name="AiSection">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <TextBlock Text="Ingrandimento" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="L'originale si salva sempre; la versione migliorata va accanto, con -ai nel nome. L'ingrandimento rende più nitido ma inventa dettagli plausibili: non recupera quelli che l'ottica non ha visto." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="AiScaleChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aiscale" Content="No" Tag="1" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aiscale" Content="× 2" Tag="2" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aiscale" Content="× 4" Tag="4" Checked="AiChanged" />
+                                </WrapPanel>
+                                <TextBlock Text="Rumore e grana" Style="{StaticResource FieldLabel}" Margin="0,6,0,5" />
+                                <WrapPanel x:Name="AiNoiseChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="ainoise" Content="No" Tag="0" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="ainoise" Content="Poco" Tag="8" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="ainoise" Content="Medio" Tag="15" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="ainoise" Content="Molto" Tag="25" Checked="AiChanged" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Polvere e graffi" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="Il nostro rilevatore trova polvere, peli e graffi e li riempie: chiari sui negativi, scuri sulle diapositive, entrambi sul piano. Per controllarli a mano: Ritocca polvere e graffi, sopra l'anteprima." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="AiDustChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aidust" Content="No" Tag="0" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aidust" Content="Sì" Tag="1" Checked="AiChanged" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Bilanciamento del bianco" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="La nostra rete riconosce la dominante (luce, viraggio della pellicola) e la toglie: Metà ne toglie metà. Le foto in bianco e nero restano come sono." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="AiBalanceChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aibalance" Content="No" Tag="0" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aibalance" Content="Metà" Tag="50" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aibalance" Content="Sì" Tag="100" Checked="AiChanged" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,5">
+                                    <TextBlock Text="Colora il bianco e nero" Style="{StaticResource FieldLabel}" Margin="0" />
+                                    <ContentControl Style="{StaticResource Help}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Style="{StaticResource HelpText}"
+                                                       Text="DDColor dà colori plausibili alle foto in bianco e nero: sono inventati, non quelli veri. Le foto a colori restano come sono; l'originale in bianco e nero si salva sempre." />
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <WrapPanel x:Name="AiColorizeChoices">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aicolorize" Content="No" Tag="0" Checked="AiChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="aicolorize" Content="Sì" Tag="1" Checked="AiChanged" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem Header="Preferiti">
+                            <StackPanel>
+                                <TextBlock x:Name="PresetHint" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"
+                                           Text="Le impostazioni di ora (modalità, risoluzione, correzioni, formato, AI, toni) con un nome. Clic per riusarle, tasto destro per eliminarle." />
+                                <WrapPanel x:Name="PresetChoices" Margin="0,8,0,0" />
+                                <DockPanel Margin="0,6,0,0">
+                                    <Button DockPanel.Dock="Right" Content="Salva" Margin="8,0,0,0" Click="PresetSaveClick" />
+                                    <TextBox x:Name="PresetName" Height="30" ToolTip="Nome del preferito (uno con lo stesso nome viene sostituito)" />
+                                </DockPanel>
+                            </StackPanel>
+                        </TabItem>
+                    </TabControl>
+
+                    <!-- Split button: Scansiona saves at once in the folder of the mode; the arrow offers Scansiona e salva…,
+                         which asks where. Without a usable folder only the second is left. -->
+                    <Grid x:Name="ScanSplit" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="ScanButton" Style="{StaticResource AccentButton}" Padding="14,5" Click="ScanClick"
+                                AutomationProperties.Name="Scansiona">
+                            <StackPanel>
+                                <TextBlock x:Name="ScanText" Text="Scansiona" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="ScanTime" FontSize="11" FontWeight="Normal" Opacity="0.75" HorizontalAlignment="Center"
+                                           ToolTip="Tempo stimato (min:sec), correzioni AI comprese; si corregge da solo con le scansioni fatte." />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ScanMoreButton" Grid.Column="1" Style="{StaticResource AccentButton}" Padding="12,5" Margin="2,0,0,0"
+                                Click="ScanMoreClick" ToolTip="Altre scelte" AutomationProperties.Name="Altre scelte di scansione">
+                            <Path Data="M 0,0 L 5,5 L 10,0" Stroke="{DynamicResource AccentTextBrush}" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" />
+                        </Button>
+                        <!-- As wide as the whole button: Windows may align menus to the right (tablet handedness). -->
+                        <Popup x:Name="ScanMenu" PlacementTarget="{Binding ElementName=ScanSplit}" Placement="Bottom" StaysOpen="False"
+                               AllowsTransparency="True" VerticalOffset="4">
+                            <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="6" Padding="4" Width="{Binding ActualWidth, ElementName=ScanSplit}">
+                                <Button x:Name="ScanAskButton" Click="ScanAskClick" HorizontalContentAlignment="Left" Padding="12,7"
+                                        BorderThickness="0" Background="Transparent" AutomationProperties.Name="Scansiona e salva…">
+                                    <StackPanel>
+                                        <TextBlock Text="Scansiona e salva…" HorizontalAlignment="Center" />
+                                        <TextBlock Text="scegli nome e cartella" FontSize="11" Opacity="0.6" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <StackPanel x:Name="CopySection">
+                        <StackPanel Orientation="Horizontal" Margin="0,26,0,8">
+                            <TextBlock Text="FOTOCOPIA" Style="{StaticResource SectionTitle}" Margin="0" />
+                            <ContentControl Style="{StaticResource Help}">
+                                <ContentControl.ToolTip>
+                                    <TextBlock Style="{StaticResource HelpText}" Text="La stessa area, a 400 dpi, sulla stampante che scegli." />
+                                </ContentControl.ToolTip>
+                            </ContentControl>
+                        </StackPanel>
+                        <WrapPanel x:Name="CopyChoices">
+                            <RadioButton x:Name="CopyColour" Style="{StaticResource Chip}" GroupName="copycolour" Content="Colori" Checked="CopyChanged" />
+                            <RadioButton x:Name="CopyGray" Style="{StaticResource Chip}" GroupName="copycolour" Content="Grigi" Checked="CopyChanged" />
+                            <RadioButton x:Name="CopyActual" Style="{StaticResource Chip}" GroupName="copyscale" Content="100 %" Checked="CopyChanged" />
+                            <RadioButton x:Name="CopyFit" Style="{StaticResource Chip}" GroupName="copyscale" Content="Adatta al foglio" Checked="CopyChanged" />
+                        </WrapPanel>
+                        <Button x:Name="CopyButton" Content="Fotocopia…" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                                Click="CopyClick" />
+                    </StackPanel>
+                </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- The glass: preview and selection. -->
+        <Border Grid.Column="2" Margin="8,16,16,16" CornerRadius="8" Background="{DynamicResource CanvasBackground}">
+            <Grid>
+                <StackPanel x:Name="Placeholder" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Nessuna anteprima" FontSize="18" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="PlaceholderText" Text="Premi Anteprima per vedere cosa c'è sul vetro." Margin="0,6,0,0"
+                               Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" />
+                </StackPanel>
+                <Viewbox Margin="20" Stretch="Uniform">
+                    <Grid x:Name="PreviewArea" Visibility="Collapsed">
+                        <Grid.LayoutTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="PreviewMirror" />
+                                <RotateTransform x:Name="PreviewTurn" />
+                            </TransformGroup>
+                        </Grid.LayoutTransform>
+                        <Image x:Name="PreviewImage" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Canvas x:Name="Overlay" Background="Transparent" Cursor="Cross"
+                                MouseLeftButtonDown="OverlayDown" MouseMove="OverlayMove" MouseLeftButtonUp="OverlayUp">
+                            <Path x:Name="Shade" Fill="{DynamicResource ShadeBrush}" IsHitTestVisible="False" />
+                            <Canvas x:Name="FrameLayer" IsHitTestVisible="False" />
+                            <Rectangle x:Name="SelectionBox" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5"
+                                       IsHitTestVisible="False" Visibility="Collapsed" />
+                        </Canvas>
+                    </Grid>
+                </Viewbox>
+
+                <!-- Turning and mirroring: the preview shows it, the files are saved that way. -->
+                <Border x:Name="PreviewTools" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="16" Padding="4" CornerRadius="8"
+                        Visibility="Collapsed" Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Padding="6" Margin="0,0,4,0" Click="TurnLeftClick" AutomationProperties.Name="Ruota a sinistra" ToolTip="Ruota a sinistra (in senso antiorario)">
+                            <Viewbox Width="18" Height="18">
+                                <Canvas Width="24" Height="24">
+                                    <Path Style="{StaticResource IconLine}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="M5.5,9 A8,8 0 1 1 6,17.5 M5.5,3.5 V9 H11" />
+                                </Canvas>
+                            </Viewbox>
+                        </Button>
+                        <Button Padding="6" Margin="0,0,4,0" Click="TurnRightClick" AutomationProperties.Name="Ruota a destra" ToolTip="Ruota a destra (in senso orario)">
+                            <Viewbox Width="18" Height="18">
+                                <Canvas Width="24" Height="24">
+                                    <Path Style="{StaticResource IconLine}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="M18.5,9 A8,8 0 1 0 18,17.5 M18.5,3.5 V9 H13" />
+                                </Canvas>
+                            </Viewbox>
+                        </Button>
+                        <Button Padding="6" Click="MirrorClick" AutomationProperties.Name="Rifletti" ToolTip="Rifletti: destra e sinistra scambiate (una diapositiva o un negativo messi al rovescio)">
+                            <Viewbox Width="18" Height="18">
+                                <Canvas Width="24" Height="24">
+                                    <Path Style="{StaticResource IconLine}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          Data="M12,2.5 V21.5 M9.5,6 L3,18 H9.5 Z M14.5,6 L21,18 H14.5 Z" />
+                                </Canvas>
+                            </Viewbox>
+                        </Button>
+                        <TextBlock x:Name="TurnText" VerticalAlignment="Center" Margin="8,0,6,0" FontSize="12"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Panels floating over the preview, one under the other: dragged together by their titles. -->
+                <StackPanel x:Name="FloatingPanels" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Width="310">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform x:Name="FloatingMove" />
+                    </StackPanel.RenderTransform>
+
+                    <!-- Manual corrections of the chosen photos. -->
+                    <Border x:Name="AdjustPanel" Visibility="Collapsed" Margin="0,0,0,10" CornerRadius="8" Padding="14,10,14,12"
+                            Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.35" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <DockPanel Background="Transparent" Cursor="SizeAll"
+                                       MouseLeftButtonDown="AdjustHeaderDown" MouseMove="AdjustHeaderMove" MouseLeftButtonUp="AdjustHeaderUp">
+                                <Button x:Name="AdjustFold" DockPanel.Dock="Right" Content="–" Padding="9,1" VerticalAlignment="Top"
+                                        Cursor="Arrow" ToolTip="Riduci" Click="AdjustFoldClick" />
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Regolazioni" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="AdjustTarget" FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                                </StackPanel>
+                            </DockPanel>
+                            <StackPanel x:Name="AdjustBody">
+                                <Grid x:Name="AdjustRows" Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="82" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="48" />
+                                    </Grid.ColumnDefinitions>
+                                </Grid>
+                                <Button x:Name="AdjustReset" Content="Ripristina" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                        Click="AdjustResetClick" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Histogram, levels and curve of the preview, for its scans too. -->
+                    <Border x:Name="TonesPanel" Visibility="Collapsed" Margin="0,0,0,10" CornerRadius="8" Padding="14,10,14,12"
+                            Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.35" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <DockPanel Background="Transparent" Cursor="SizeAll"
+                                       MouseLeftButtonDown="AdjustHeaderDown" MouseMove="AdjustHeaderMove" MouseLeftButtonUp="AdjustHeaderUp">
+                                <Button x:Name="TonesFold" DockPanel.Dock="Right" Content="–" Padding="9,1" VerticalAlignment="Top"
+                                        Cursor="Arrow" ToolTip="Riduci" Click="TonesFoldClick" />
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Toni" FontWeight="SemiBold" />
+                                    <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"
+                                               Text="Istogramma, livelli e curva: valgono anche per la scansione." />
+                                </StackPanel>
+                            </DockPanel>
+                            <StackPanel x:Name="TonesBody">
+                                <WrapPanel x:Name="ChannelChoices" Margin="0,8,0,0">
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="channel" Content="RGB" Tag="0" Checked="ChannelChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="channel" Content="Rosso" Tag="1" Checked="ChannelChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="channel" Content="Verde" Tag="2" Checked="ChannelChanged" />
+                                    <RadioButton Style="{StaticResource Chip}" GroupName="channel" Content="Blu" Tag="3" Checked="ChannelChanged" />
+                                </WrapPanel>
+                                <Border Height="70" Margin="0,6,0,0" CornerRadius="4" Background="{DynamicResource CanvasBackground}">
+                                    <Viewbox Stretch="Fill">
+                                        <Canvas Width="256" Height="100">
+                                            <Polygon x:Name="HistogramShape" Fill="{DynamicResource SecondaryTextBrush}" Opacity="0.7" />
+                                            <Line x:Name="BlackMark" Y1="0" Y2="100" StrokeThickness="1.5" Stroke="{DynamicResource AccentBrush}" />
+                                            <Line x:Name="WhiteMark" Y1="0" Y2="100" StrokeThickness="1.5" Stroke="{DynamicResource AccentBrush}" />
+                                        </Canvas>
+                                    </Viewbox>
+                                </Border>
+                                <TabControl x:Name="TonesTabs" Margin="0,8,0,0">
+                                    <TabItem Header="Livelli">
+                                        <StackPanel>
+                                            <Grid x:Name="LevelRows">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="56" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="48" />
+                                                </Grid.ColumnDefinitions>
+                                            </Grid>
+                                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                <TextBlock Text="Contagocce" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12" />
+                                                <Button Content="Nero" Padding="8,3" Margin="0,0,4,0" Tag="nero" Click="DropperClick"
+                                                        ToolTip="Poi clicca nell'anteprima un punto che deve diventare nero" />
+                                                <Button Content="Grigio" Padding="8,3" Margin="0,0,4,0" Tag="grigio" Click="DropperClick"
+                                                        ToolTip="Poi clicca un punto che deve essere grigio neutro: toglie la dominante di colore" />
+                                                <Button Content="Bianco" Padding="8,3" Tag="bianco" Click="DropperClick"
+                                                        ToolTip="Poi clicca un punto che deve diventare bianco" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </TabItem>
+                                    <TabItem Header="Curva">
+                                        <StackPanel>
+                                            <Border HorizontalAlignment="Center" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                                    Background="{DynamicResource CanvasBackground}">
+                                                <Canvas x:Name="CurveCanvas" Width="200" Height="200" Background="Transparent"
+                                                        MouseLeftButtonDown="CurveDown" MouseMove="CurveMove" MouseLeftButtonUp="CurveUp"
+                                                        ToolTip="Trascina i punti; un clic aggiunge un punto, trascinarlo fuori lo toglie">
+                                                    <Path Stroke="{DynamicResource BorderBrush}" StrokeThickness="1" IsHitTestVisible="False"
+                                                          Data="M50,0 V200 M100,0 V200 M150,0 V200 M0,50 H200 M0,100 H200 M0,150 H200" />
+                                                    <Line X1="0" Y1="200" X2="200" Y2="0" Stroke="{DynamicResource BorderBrush}" StrokeDashArray="3 3" IsHitTestVisible="False" />
+                                                    <Polyline x:Name="CurveLine" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2" IsHitTestVisible="False" />
+                                                    <Canvas x:Name="CurvePoints" IsHitTestVisible="False" />
+                                                </Canvas>
+                                            </Border>
+                                            <WrapPanel x:Name="CurvePresets" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                    </TabItem>
+                                </TabControl>
+                                <Button x:Name="TonesReset" Content="Ripristina" Margin="0,10,0,0" HorizontalAlignment="Left" Click="TonesResetClick" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Retouching of files already saved. -->
+                    <Border x:Name="RetouchPanel" CornerRadius="8" Padding="14,10,14,12"
+                            Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.35" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <DockPanel Background="Transparent" Cursor="SizeAll"
+                                       MouseLeftButtonDown="AdjustHeaderDown" MouseMove="AdjustHeaderMove" MouseLeftButtonUp="AdjustHeaderUp">
+                                <Button x:Name="RetouchFold" DockPanel.Dock="Right" Content="–" Padding="9,1" VerticalAlignment="Top"
+                                        Cursor="Arrow" ToolTip="Riduci" Click="RetouchFoldClick" />
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Ritocco" FontWeight="SemiBold" />
+                                    <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"
+                                               Text="Su una scansione già salvata: l'originale resta com'è." />
+                                </StackPanel>
+                            </DockPanel>
+                            <StackPanel x:Name="RetouchBody">
+                                <Button x:Name="RetouchButton" Content="Ritocca polvere e graffi…" Margin="0,10,0,0" HorizontalAlignment="Stretch"
+                                        Click="RetouchClick" ToolTip="Apre una scansione salvata a piena risoluzione: il rilevatore segna polvere, peli e graffi, il pennello toglie il resto. Il ritocco si salva come copia." />
+                                <Button x:Name="EnhanceFileButton" Content="Migliora un file con l'AI…" Margin="0,6,0,0" HorizontalAlignment="Stretch"
+                                        Click="EnhanceFileClick" ToolTip="Le correzioni scelte in Migliora con l'AI su un TIFF, PNG o JPEG già salvato, anche di scansioni vecchie." />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

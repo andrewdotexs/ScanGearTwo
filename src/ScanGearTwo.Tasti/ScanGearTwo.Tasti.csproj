@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ScanGearTwo.Tasti</AssemblyName>
+    <RootNamespace>ScanGearTwo.Tasti</RootNamespace>
+    <ApplicationIcon>..\ScanGearTwo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScanGearTwo.Device\ScanGearTwo.Device.csproj" />
+    <!-- The tray icon, read at the size of the icons by the clock. -->
+    <EmbeddedResource Include="..\ScanGearTwo.ico" LogicalName="ScanGearTwo.ico" />
+  </ItemGroup>
+</Project>

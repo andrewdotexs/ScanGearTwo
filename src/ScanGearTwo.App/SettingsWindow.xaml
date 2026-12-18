@@ -1,0 +1,147 @@
+<Window x:Class="ScanGearTwo.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Impostazioni" Width="640" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource TextBrush}">
+    <Border Margin="16" CornerRadius="8" Padding="20,10,20,18"
+            Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                <TextBlock Text="CARTELLE DI SALVATAGGIO" Style="{StaticResource SectionTitle}" Margin="0" />
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="Dove si salvano le scansioni di ogni modalità, e dove si apre la finestra di salvataggio. Anche i tasti dello scanner salvano qui." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+            <Grid x:Name="Folders">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Piano" VerticalAlignment="Center" Margin="0,0,0,6" />
+                <TextBox x:Name="FlatbedBox" Grid.Row="0" Grid.Column="1" Height="30" Margin="0,0,8,6" />
+                <Button Grid.Row="0" Grid.Column="2" Content="Sfoglia…" Margin="0,0,0,6" Tag="FlatbedBox" Click="BrowseClick" />
+                <TextBlock Grid.Row="1" Text="Negativi" VerticalAlignment="Center" Margin="0,0,0,6" />
+                <TextBox x:Name="NegativeBox" Grid.Row="1" Grid.Column="1" Height="30" Margin="0,0,8,6" />
+                <Button Grid.Row="1" Grid.Column="2" Content="Sfoglia…" Margin="0,0,0,6" Tag="NegativeBox" Click="BrowseClick" />
+                <TextBlock Grid.Row="2" Text="Diapositive" VerticalAlignment="Center" Margin="0,0,0,6" />
+                <TextBox x:Name="SlideBox" Grid.Row="2" Grid.Column="1" Height="30" Margin="0,0,8,6" />
+                <Button Grid.Row="2" Grid.Column="2" Content="Sfoglia…" Margin="0,0,0,6" Tag="SlideBox" Click="BrowseClick" />
+            </Grid>
+            <CheckBox x:Name="RememberCheck" Content="La cartella scelta salvando diventa quella della modalità" Margin="96,6,0,0" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,22,0,8">
+                <TextBlock Text="FILE TEMPORANEI" Style="{StaticResource SectionTitle}" Margin="0" />
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="Mentre lo scanner legge, i dati passano da qui prima di diventare l'immagine (a 3200 dpi anche qualche GB), e qui si preparano gli allegati delle e-mail. Meglio un disco veloce con spazio libero. Vuota: la cartella temporanea di Windows." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Cartella" VerticalAlignment="Center" />
+                <TextBox x:Name="TempBox" Grid.Column="1" Height="30" Margin="0,0,8,0" TextChanged="TempChanged" />
+                <Button Grid.Column="2" Content="Sfoglia…" Margin="0,0,8,0" Tag="TempBox" Click="BrowseClick" />
+                <Button Grid.Column="3" Content="Predefinita" Click="DefaultTempClick" />
+            </Grid>
+            <TextBlock x:Name="TempSpace" Margin="96,6,0,0" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" />
+
+            <TextBlock Text="SCANSIONE" Style="{StaticResource SectionTitle}" Margin="0,22,0,8" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="All'apertura" Width="96" VerticalAlignment="Center" />
+                <WrapPanel x:Name="StartChoices">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="start" Content="Ultima anteprima" Tag="ultima" Margin="0,0,6,0"
+                                 ToolTip="L'anteprima dell'ultima volta, del piano e della pellicola, senza muovere lo scanner" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="start" Content="Nuova anteprima" Tag="nuova" Margin="0,0,6,0"
+                                 ToolTip="Un'anteprima subito, nella modalità dell'ultima volta" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="start" Content="Niente" Tag="niente" Margin="0,0,6,0" />
+                </WrapPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="Lampada" Width="96" VerticalAlignment="Center" />
+                <WrapPanel x:Name="LampChoices">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="lamp" Content="Sempre accesa" Tag="0" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="lamp" Content="Spenta dopo 15 min" Tag="15" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="lamp" Content="30 min" Tag="30" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="lamp" Content="60 min" Tag="60" Margin="0,0,6,0" />
+                </WrapPanel>
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="La lampada del piano spenta dopo questo tempo senza scansioni, con l'app aperta. Accesa resta calda e la scansione parte subito; spenta, la scansione successiva aspetta che si scaldi (fino a qualche minuto)." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="96,2,0,6">
+                <Button Content="Controlla la calibrazione…" Click="CalibrationClick" />
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="Guarda le calibrazioni salvate, senza usare lo scanner: strisce anomale nel bianco (polvere sulla striscia di calibrazione, sul vetro o all'interno, che nelle scansioni diventano righe) e quanta luce dà la lampada rispetto alla prima calibrazione." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+            <CheckBox x:Name="SoundCheck" Content="Un suono quando la scansione è salvata (e un altro se non riesce)" Margin="96,4,0,0" />
+            <CheckBox x:Name="CloseCheck" Content="Chiudi l'app dopo una scansione salvata (Scansiona o Scansiona e salva…)" Margin="96,8,0,0" />
+            <StackPanel Orientation="Horizontal" Margin="96,8,0,0">
+                <CheckBox x:Name="HelperCheck" Content="Tasti dello scanner anche ad app chiusa (si avvia con Windows)" VerticalAlignment="Center" />
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="ScanGearTwo Tasti resta accanto all'orologio e tiene d'occhio i tasti COPY, SCAN, PDF ed E-MAIL: un tasto apre l'app, che fa subito il suo lavoro come ad app aperta. Mentre l'app è aperta lo scanner è suo. Dal menu dell'icona si chiude fino al prossimo avvio di Windows." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,22,0,8">
+                <TextBlock Text="COLORI DEI FILE" Style="{StaticResource SectionTitle}" Margin="0" />
+                <ContentControl Style="{StaticResource Help}">
+                    <ContentControl.ToolTip>
+                        <TextBlock Style="{StaticResource HelpText}"
+                                   Text="sRGB va bene per lo schermo, il web e la maggior parte delle stampe. Adobe RGB tiene verdi e azzurri più saturi, utile per pellicole e stampe di qualità, ma va aperto con programmi che leggono il profilo colore (ogni file lo porta con sé)." />
+                    </ContentControl.ToolTip>
+                </ContentControl>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Spazio" Width="96" VerticalAlignment="Center" />
+                <WrapPanel x:Name="SpaceChoices">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="space" Content="sRGB" Tag="srgb" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="space" Content="Adobe RGB (1998)" Tag="adobe" Margin="0,0,6,0" />
+                </WrapPanel>
+            </StackPanel>
+
+            <TextBlock Text="ASPETTO" Style="{StaticResource SectionTitle}" Margin="0,22,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Tema" Width="96" VerticalAlignment="Center" />
+                <WrapPanel x:Name="ThemeChoices">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="theme" Content="Come Windows" Tag="auto" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="theme" Content="Chiaro" Tag="chiaro" Margin="0,0,6,0" />
+                    <RadioButton Style="{StaticResource Chip}" GroupName="theme" Content="Scuro" Tag="scuro" Margin="0,0,6,0" />
+                </WrapPanel>
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorText" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Visibility="Collapsed" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Annulla" IsCancel="True" Margin="0,0,8,0" MinWidth="96" />
+                <Button Content="Salva" Style="{StaticResource AccentButton}" IsDefault="True" MinWidth="96" Click="SaveClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

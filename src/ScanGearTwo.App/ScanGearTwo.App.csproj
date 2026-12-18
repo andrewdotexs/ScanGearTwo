@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ScanGearTwo</AssemblyName>
+    <RootNamespace>ScanGearTwo.App</RootNamespace>
+    <!-- Made from tools\icona\ScanGearTwo-icona.webp by tools\icona\crea-icona.ps1; WPF windows use it too. -->
+    <ApplicationIcon>..\ScanGearTwo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScanGearTwo.Device\ScanGearTwo.Device.csproj" />
+    <ProjectReference Include="..\ScanGearTwo.AI\ScanGearTwo.AI.csproj" />
+    <!-- ScanGearTwo Tasti, beside the app. -->
+    <ProjectReference Include="..\ScanGearTwo.Tasti\ScanGearTwo.Tasti.csproj" />
+    <Reference Include="ReachFramework" />
+    <Reference Include="System.Printing" />
+  </ItemGroup>
+</Project>

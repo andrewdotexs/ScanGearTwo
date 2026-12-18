@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sg2</AssemblyName>
+    <ApplicationIcon>..\ScanGearTwo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScanGearTwo.Device\ScanGearTwo.Device.csproj" />
+    <ProjectReference Include="..\ScanGearTwo.AI\ScanGearTwo.AI.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+# Build output
+bin/
+obj/
+dist/
+.vs/
+*.user
+__pycache__/
+
+# Canon software, firmware and USB captures (they contain the firmware): never published.
+# ScanGearTwo reads Canon's tables and firmware at runtime from the official driver package.
+vendor/
+captures/
+*.pcap
+*.pcapng
+CNQ*.DLL
+CNQ*.dll
+*.cal
+*.shd
+
+# Personal scans and the AI training data, environment and downloaded weights
+learn/
+tools/ai-data/
+tools/ai-venv/
+tools/ai-weights/
+
+# Build output of the old Canon-driver fix and of the probes
+tools/installer/obj/
+tools/installer/out/
+tools/lld_proxy/*.lib
+tools/lld_proxy/*.exp
+tools/lld_proxy/*.res
+tools/*.exe
+tools/*.log
+
+# Too large for GitHub: tools/ai/scarica-modelli.ps1 downloads it from the release
+src/ScanGearTwo.AI/Models/ddcolor-tiny.onnx
+*.part
