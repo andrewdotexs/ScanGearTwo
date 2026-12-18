@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/immagini/icona.png" alt="Icona di ScanGearTwo" width="160">
+</p>
+
 # ScanGearTwo
 
 **English summary.** ScanGearTwo is a new Windows 10/11 (x64) driver and app for the Canon CanoScan 4200F flatbed and film scanner (USB `04a9:221b`), whose original software stopped at Windows 7. It talks to the scanner directly through WinUSB. The calibration (lamp warm-up, AFE, shading) is its own, and so is the film handling: frame detection, negative inversion, multi-exposure. It also offers optional AI tools for upscaling, grain, dust, white balance and colourisation. The protocol was worked out by reverse engineering the original driver for interoperability; no Canon code or file is included. Canon's firmware and tables are read at run time from the official driver package, which the user downloads from Canon. The documentation is in Italian.
