@@ -9,4 +9,8 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
+  <!-- Release builds carry no path of the build PC (the .pdb path in every exe and dll): the sources map to \src\. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$(MSBuildThisFileDirectory)=\src\</PathMap>
+  </PropertyGroup>
 </Project>
